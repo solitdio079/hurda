@@ -12,3 +12,14 @@ export const services=[
 ];
 export const districts=['Kastamonu Merkez','Taşköprü','Tosya','Daday','Devrekani','Araç','İhsangazi','Hanönü','Seydiler','Ağlı','İnebolu','Cide','Abana','Bozkurt','Çatalzeytin','Azdavay','Doğanyurt','Küre','Pınarbaşı','Şenpazar'];
 export function metaFor(title:string,description:string,path=''){return [{title},{name:'description',content:description},{tagName:'link',rel:'canonical',href:origin+path},{property:'og:title',content:title},{property:'og:description',content:description},{property:'og:url',content:origin+path},{property:'og:type',content:'website'},{property:'og:image',content:origin+'/images/hero.jpg'},{name:'twitter:card',content:'summary_large_image'}]}
+
+/** Responsive WebP variants of the original stock photos. */
+export function metalImageSrcSet(image: string) {
+  const stem = image.replace(/\.jpg$/, "");
+  return [480, 760, 1000]
+    .map((width) => `/images/${stem}-${width}.webp ${width}w`)
+    .join(", ");
+}
+export function metalImage(image: string, width = 760) {
+  return `/images/${image.replace(/\.jpg$/, "")}-${width}.webp`;
+}

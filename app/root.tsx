@@ -12,7 +12,12 @@ import {
 import { useState } from "react";
 import { Phone, MapPin, Menu, X } from "lucide-react";
 import { phone, tel, whatsapp, services } from "./data";
+import "./fonts.css";
 import "./style.css";
+import barlowLatin from "./fonts/barlow-condensed-700-latin.woff2?url";
+import barlowLatinExt from "./fonts/barlow-condensed-700-latin-ext.woff2?url";
+import manropeLatin from "./fonts/manrope-400-800-latin.woff2?url";
+import manropeLatinExt from "./fonts/manrope-400-800-latin-ext.woff2?url";
 import { FloatingContactActions } from "./components/contact-actions";
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -30,15 +35,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#ce4936" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
-        />
+        {[barlowLatin, barlowLatinExt, manropeLatin, manropeLatinExt].map((href) => (
+          <link key={href} rel="preload" as="font" type="font/woff2" href={href} crossOrigin="anonymous" />
+        ))}
         <Meta />
         <Links />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

@@ -18,6 +18,8 @@ import {
   tel,
   phone,
   origin,
+  metalImage,
+  metalImageSrcSet,
 } from "../data";
 import { QuoteGuide } from "../components/quote-guide";
 export const meta = () =>
@@ -33,9 +35,13 @@ export default function Home() {
           <source
             media="(max-width: 760px)"
             type="image/webp"
-            srcSet="/images/hero-mobile.webp"
+            srcSet="/images/hero-mobile-v2.webp"
           />
-          <source srcSet="/images/hero-wide.webp" type="image/webp" />
+          <source
+            type="image/webp"
+            srcSet="/images/hero-1280.webp 1280w, /images/hero-wide-v2.webp 1920w"
+            sizes="100vw"
+          />
           <img
             src="/images/hero.jpg"
             width="1920"
@@ -112,7 +118,10 @@ export default function Home() {
             >
               <div className="service-image">
                 <img
-                  src={"/images/" + s.image}
+                  src={metalImage(s.image)}
+                  srcSet={metalImageSrcSet(s.image)}
+                  sizes="(max-width: 400px) calc(100vw - 36px), (max-width: 760px) calc((100vw - 52px) / 2), (max-width: 1180px) calc((100vw - 104px) / 3), 375px"
+                  decoding="async"
                   alt={
                     s.short + " alım hizmetini temsil eden metal stok fotoğrafı"
                   }
@@ -139,7 +148,10 @@ export default function Home() {
         <div className="wrap about-grid">
           <div className="about-photo">
             <img
-              src="/images/loading.jpg"
+              src={metalImage("loading.jpg")}
+              srcSet={metalImageSrcSet("loading.jpg")}
+              sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1180px) calc((100vw - 125px) / 2), 550px"
+              decoding="async"
               alt="Bir geri dönüşüm alanındaki hurda metaller"
               loading="lazy"
               width="700"
